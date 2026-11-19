@@ -36,14 +36,13 @@ export const Tab = ({
     setSelectedCar,
     vehicleEquipInputRef,
     dateInputRef,
-    setLastInvoiceFuel,
     vehicleForm,
     setVehicleForm,
   } = useFuelingBatchForm();
 
   const submitData = async (vehicle: FuelingBatchDTOVehicle) => {
     const isEditing = !!selectedCar;
-    const updatedFuelingBatchDepartment: FuelingBatchDTODepartment = clone(
+    const modifiedDepartment: FuelingBatchDTODepartment = clone(
       fuelingBatchDepartment,
     );
     const vehiclesExceptVehicleToEdit =
@@ -53,33 +52,34 @@ export const Tab = ({
 
     // I delete one vehicle's fuelings
     if (isEditing && vehicle?.fuelings?.length === 0) {
-      updatedFuelingBatchDepartment.vehicles = vehiclesExceptVehicleToEdit;
+      modifiedDepartment.vehicles = vehiclesExceptVehicleToEdit;
       // vehicle has fuelings
     } else if (isEditing) {
-      updatedFuelingBatchDepartment.vehicles = [
-        ...vehiclesExceptVehicleToEdit,
-        vehicle,
-      ];
+      modifiedDepartment.vehicles = [...vehiclesExceptVehicleToEdit, vehicle];
       // creating a vehicle
     } else {
-      updatedFuelingBatchDepartment.vehicles = [
+      modifiedDepartment.vehicles = [
         ...(fuelingBatchDepartment?.vehicles ?? []),
         vehicle,
       ];
     }
 
-    onDataChangeAction(updatedFuelingBatchDepartment).then(() =>
-      vehicleEquipInputRef?.current?.focus(),
-    );
+    onDataChangeAction({
+      modifiedDepartment,
+      remove: modifiedDepartment.vehicles.length === 0,
+    }).then(() => vehicleEquipInputRef?.current?.focus());
   };
 
   const removeCar = (prefixToDelete: number) => {
     onDataChangeAction({
-      ...fuelingBatchDepartment,
-      vehicles:
-        fuelingBatchDepartment?.vehicles?.filter(
-          ({ prefix }) => prefix !== prefixToDelete,
-        ) ?? [],
+      modifiedDepartment: {
+        ...fuelingBatchDepartment,
+        vehicles:
+          fuelingBatchDepartment?.vehicles?.filter(
+            ({ prefix }) => prefix !== prefixToDelete,
+          ) ?? [],
+      },
+      remove: fuelingBatchDepartment.vehicles.length === 0,
     }).then(() => vehicleEquipInputRef?.current?.focus());
   };
 
@@ -90,14 +90,16 @@ export const Tab = ({
 
   const onAddInvoice = (invoice: FuelingBatchDTOInvoice) => {
     onDataChangeAction({
-      ...fuelingBatchDepartment,
-      invoices: [...(fuelingBatchDepartment?.invoices ?? []), invoice],
+      modifiedDepartment: {
+        ...fuelingBatchDepartment,
+        invoices: [...(fuelingBatchDepartment?.invoices ?? []), invoice],
+      },
+      remove: false,
     });
 
     if (invoice.items?.[0]?.fuel) {
       const fuel = fuels.find((f) => f._id === invoice.items?.[0]?.fuel) ?? "";
 
-      setLastInvoiceFuel(fuel);
       setVehicleForm({ ...vehicleForm, fuel });
       setInnerTabValue(
         `${(fuelingBatchDepartment?.department as DepartmentDTO)?._id}-form`,
@@ -125,8 +127,11 @@ export const Tab = ({
       openConfirmationDialog({
         onConfirmAction: () =>
           onDataChangeAction({
-            ...fuelingBatchDepartment,
-            invoices: newInvoices,
+            modifiedDepartment: {
+              ...fuelingBatchDepartment,
+              invoices: newInvoices,
+            },
+            remove: false,
           }),
         title: `Tem certeza sobre excluir a nota ${invoiceNumber}?`,
         confirmLabel: "Tenho certeza",
@@ -138,8 +143,11 @@ export const Tab = ({
 
     if (newInvoices.length > 0) {
       onDataChangeAction({
-        ...fuelingBatchDepartment,
-        invoices: newInvoices,
+        modifiedDepartment: {
+          ...fuelingBatchDepartment,
+          invoices: newInvoices,
+        },
+        remove: false,
       });
     } else {
       openConfirmationDialog({

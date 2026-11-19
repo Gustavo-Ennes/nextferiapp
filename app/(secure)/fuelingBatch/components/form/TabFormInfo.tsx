@@ -36,7 +36,7 @@ export const TabFormInfo = ({
     vehicleEquipInputRef?.current?.focus();
     setVehicleForm({
       ...vehicleForm,
-      fuel: selectedCar?.fuel ?? fuels?.[0] ?? "",
+      fuel: selectedCar?.fuel ?? "",
     });
   }, []);
 
@@ -99,7 +99,7 @@ export const TabFormInfo = ({
           <Select
             size="small"
             name="fuelType"
-            value={(vehicleForm.fuel as FuelDTO)?._id}
+            value={(vehicleForm.fuel as FuelDTO)?._id ?? ""}
             label="Combustível"
             onChange={(e) => {
               const fuel = fuels.find((f) => f._id === e.target.value);

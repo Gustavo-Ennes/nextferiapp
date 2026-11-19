@@ -91,9 +91,13 @@ export type CardsGridProps = {
 
 export type FuelingBatchTabProps = {
   fuelingBatchDepartment: FuelingBatchDTODepartment;
-  onDataChangeAction: (
-    updatedFuelingBatchDepartment: FuelingBatchDTODepartment,
-  ) => Promise<void>;
+  onDataChangeAction: ({
+    modifiedDepartment,
+    remove,
+  }: {
+    modifiedDepartment: FuelingBatchDTODepartment;
+    remove: boolean;
+  }) => Promise<void>;
   fuels: FuelDTO[];
   purchaseOrders: PurchaseOrderDTO[];
   fuelingBatchInvoices: FuelingBatchDTOInvoice[];
@@ -163,5 +167,5 @@ export interface AnalyticsPayload {
     days: number;
     weeks: number;
     months: number;
-  }
+  };
 }

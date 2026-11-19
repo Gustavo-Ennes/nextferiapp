@@ -58,6 +58,7 @@ export const FuelingBatchFormInvoices = ({
   const [itemQuantity, setItemQuantity] = useState("");
   const [itemTotal, setItemTotal] = useState("");
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const invoiceNumberInputRef = useRef<HTMLInputElement>(null);
 
   const quantityRef = useRef<HTMLInputElement>(null);
 
@@ -199,6 +200,10 @@ export const FuelingBatchFormInvoices = ({
     }
   }, [itemFuel]);
 
+  useEffect(() => {
+  invoiceNumberInputRef?.current?.focus();
+  }, [])
+
   const shouldDisableAddInvoiceItem =
     !number ||
     isInvoiceNumberDuplicated ||
@@ -226,6 +231,7 @@ export const FuelingBatchFormInvoices = ({
             onChange={(e) => setNumber(e.target.value)}
             error={isInvoiceNumberDuplicated}
             disabled={shouldDisableNumberAndSerie}
+            inputRef={invoiceNumberInputRef}
             helperText={
               isInvoiceNumberDuplicated ? `Nota número ${number} já existe` : ""
             }

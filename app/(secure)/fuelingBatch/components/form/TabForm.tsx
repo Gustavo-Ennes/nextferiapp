@@ -37,7 +37,6 @@ export const TabForm = ({
       description &&
       prefix &&
       fuel &&
-      fuelings.length > 0 &&
       fuelingBatchDepartment.invoices.length > 0
     ) {
       onSubmitAction({

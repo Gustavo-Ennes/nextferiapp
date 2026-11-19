@@ -519,14 +519,7 @@ export const FuelingBatchForm = ({
                 fuelingBatchDepartment={department}
                 fuelingBatchInvoices={fuelingBatchInvoices}
                 purchaseOrders={purchaseOrders}
-                onDataChangeAction={(
-                  modifiedDepartment: FuelingBatchDTODepartment,
-                ) =>
-                  onTabsDataChange({
-                    modifiedDepartment,
-                    remove: false,
-                  })
-                }
+                onDataChangeAction={onTabsDataChange}
               />
             </TabPanel>
           ))
