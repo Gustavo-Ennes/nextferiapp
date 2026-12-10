@@ -95,7 +95,7 @@ export const FuelingBatchRepository = {
     );
     return {
       ...paginatedResponse,
-      data: tableLines,
+      data: tableLines.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
     };
   },
 
