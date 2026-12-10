@@ -100,8 +100,8 @@ export async function render({
 
   // Aviso
   const warningText =
-    "ATENÇÃO: Emitir as notas seguindo a lista numerada por pedido, do mais antigo para o mais recente.";
-  const warnWidth = boldFont.widthOfTextAtSize(warningText, 9);
+    "ATENÇÃO: Emitir as notas seguindo a lista numerada, os de menor saldo primeiro.";
+  const warnWidth = boldFont.widthOfTextAtSize(warningText, 8);
   const warnX = PAGE_WIDTH / 2 - warnWidth / 2;
 
   createParagraph({
@@ -110,7 +110,7 @@ export async function render({
     x: Math.max(MARGIN_X, warnX),
     y: height.actual,
     font: await getFont(document),
-    fontSize: 10,
+    fontSize: 8,
     height,
   });
   height.stepHugeLine();
@@ -134,7 +134,10 @@ export async function render({
       height.stepLine();
 
       let seq = 1;
-      for (const entry of fuelMap[fuelName]) {
+      const sortedEntries = fuelMap[fuelName].sort(
+        (a, b) => a.items[0].quantity - b.items[0].quantity,
+      );
+      for (const entry of sortedEntries) {
         for (const item of entry.items) {
           await drawPurchaseOrderItem({
             sequence: seq++,
