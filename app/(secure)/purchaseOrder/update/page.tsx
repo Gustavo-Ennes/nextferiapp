@@ -4,6 +4,9 @@ import { PurchaseOrderRepository } from "@/lib/repository/purchaseOrder/purchase
 import { PurchaseOrderUpdatePage } from "../components/PurchaseOrderUpdate/PurchaseOrderUpdate";
 import { SupplierRepository } from "@/lib/repository/supplier/supplier";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default async function PurchaseOrderFormPage() {
   const purchaseOrders = await PurchaseOrderRepository.findWithoutPagination!(
     {},
