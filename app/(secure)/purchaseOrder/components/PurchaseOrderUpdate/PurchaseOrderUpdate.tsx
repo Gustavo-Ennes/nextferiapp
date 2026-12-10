@@ -64,9 +64,7 @@ export const PurchaseOrderUpdatePage = ({
         (f) => f.lowBalance === "some" || f.lowBalance === "none",
       );
 
-    const refSorted = sortByReference(filtered);
-
-    return refSorted;
+    return filtered;
   }, [supplier, orders, outdatedFilter, lowBalanceFilter]);
 
   useEffect(() => {

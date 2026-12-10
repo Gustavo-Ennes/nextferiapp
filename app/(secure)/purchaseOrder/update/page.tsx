@@ -12,6 +12,9 @@ export default async function PurchaseOrderFormPage() {
     {},
   );
   const suppliers = await SupplierRepository.findWithoutPagination!({});
+  const orderedPurchaseOrders = purchaseOrders.sort((a, b) =>
+    a.reference.localeCompare(b.reference),
+  );
 
   return (
     <Container maxWidth={"sm"} sx={{ mt: 1 }}>
@@ -20,7 +23,7 @@ export default async function PurchaseOrderFormPage() {
           <TitleTypography>Atualizar pedidos</TitleTypography>
 
           <PurchaseOrderUpdatePage
-            orders={purchaseOrders}
+            orders={orderedPurchaseOrders}
             suppliers={suppliers}
           />
         </>
