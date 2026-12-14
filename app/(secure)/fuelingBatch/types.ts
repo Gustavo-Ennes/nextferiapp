@@ -126,6 +126,7 @@ export type DepartmentAccordionProps = {
   department: FuelingBatchDTODepartment;
   expanded: boolean;
   onToggle: () => void;
+  allPurchaseOrders: PurchaseOrderDTO[];
 };
 
 export type FuelingBatchHeaderParam = {
@@ -169,3 +170,10 @@ export interface AnalyticsPayload {
     months: number;
   };
 }
+
+export type FuelingBatchDetailProps = {
+  fuelingBatch: FuelingBatchDTO;
+  allDepartments: DepartmentDTO[];
+  allPurchaseOrders: PurchaseOrderDTO[];
+  allFuels: FuelDTO[];
+};

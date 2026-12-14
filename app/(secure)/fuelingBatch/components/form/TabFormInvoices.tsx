@@ -269,7 +269,7 @@ export const FuelingBatchFormInvoices = ({
               return (
                 <MenuItem key={po._id} value={po._id}>
                   {po.reference} -{" "}
-                  {capitalizeFirstLetter((po.department as DepartmentDTO).name)}
+                  {capitalizeFirstLetter((po.department as DepartmentDTO)?.name ?? "")}
                 </MenuItem>
               );
             })}

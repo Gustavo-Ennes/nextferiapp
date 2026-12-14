@@ -18,16 +18,17 @@ import { format } from "date-fns";
 import { capitalizeFirstLetter } from "@/app/utils";
 import { toMonetary } from "../../utils";
 import { usePdfPreview } from "@/context/PdfPreviewContext";
-import type { FuelingBatchDTO } from "@/dto";
 import { FuelingBatchDetailInvoices } from "./FuelingBatchDetailInvoice";
 import { FuelingBatchDetailDepartments } from "./FuelingBatchDetailDepatment";
 import { useRouter } from "@/context/RouterContext";
+import type { FuelingBatchDetailProps } from "../../types";
 
 export function FuelingBatchDetail({
   fuelingBatch,
-}: {
-  fuelingBatch: FuelingBatchDTO;
-}) {
+  allDepartments,
+  allPurchaseOrders,
+  allFuels,
+}: FuelingBatchDetailProps) {
   const {
     _id,
     createdAt,
@@ -156,12 +157,20 @@ export function FuelingBatchDetail({
         </Grid>
 
         <Grid size={{ xs: 12, sm: 6 }} sx={{ minWidth: 0 }}>
-          <FuelingBatchDetailInvoices invoices={invoices} />
+          <FuelingBatchDetailInvoices
+            invoices={invoices}
+            allDepartments={allDepartments}
+            allPurchaseOrders={allPurchaseOrders}
+            allFuels={allFuels}
+          />
         </Grid>
       </Grid>
 
       {/* ── DEPARTAMENTOS ── */}
-      <FuelingBatchDetailDepartments departments={departments} />
+      <FuelingBatchDetailDepartments
+        departments={departments}
+        allPurchaseOrders={allPurchaseOrders}
+      />
 
       {/* ── AÇÕES ── */}
       <Stack

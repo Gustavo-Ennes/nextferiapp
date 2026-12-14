@@ -18,13 +18,25 @@ import {
   Typography,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import type { FuelingBatchDTOInvoice } from "@/dto/FuelingBatchDTO";
-import { resolveName, toMonetary } from "../../utils";
+import type { FuelingBatchDTOInvoice, PurchaseOrderDTO, FuelDTO } from "@/dto";
+import {
+  resolveDepartmentName,
+  resolveFuelName,
+  resolvePurchaseOrderReference,
+  toMonetary,
+} from "../../utils";
+import type { DepartmentDTO } from "@/dto";
 
 export const FuelingBatchDetailInvoices = ({
   invoices,
+  allDepartments,
+  allPurchaseOrders,
+  allFuels,
 }: {
   invoices: FuelingBatchDTOInvoice[];
+  allDepartments: DepartmentDTO[];
+  allPurchaseOrders: PurchaseOrderDTO[];
+  allFuels: FuelDTO[];
 }) => {
   const [expanded, setExpanded] = useState<number | null>(null);
 
@@ -54,6 +66,7 @@ export const FuelingBatchDetailInvoices = ({
 
       <List dense disablePadding>
         {invoices.map((invoice, index) => {
+          console.log("🚀 ~ FuelingBatchDetailInvoices ~ invoice:", invoice);
           const isOpen = expanded === index;
           return (
             <Box key={`${invoice.number}-${invoice.series ?? ""}`}>
@@ -69,7 +82,13 @@ export const FuelingBatchDetailInvoices = ({
                 <ListItemText
                   sx={{ minWidth: 0 }}
                   primary={`NF ${invoice.number}${invoice.series ? `/${invoice.series}` : ""}`}
-                  secondary={resolveName(invoice.department)}
+                  secondary={`${resolveDepartmentName(
+                    invoice.department as string,
+                    allDepartments,
+                  )} - ${resolvePurchaseOrderReference(
+                    invoice.purchaseOrder as string,
+                    allPurchaseOrders,
+                  )}`}
                   slotProps={{
                     primary: {
                       fontWeight: 600,
@@ -117,7 +136,7 @@ export const FuelingBatchDetailInvoices = ({
                         >
                           <TableCell sx={{ pl: 0, maxWidth: 160 }}>
                             <Typography variant="body2" noWrap>
-                              {resolveName(item.fuel)}
+                              {resolveFuelName(item.fuel as string, allFuels)}
                             </Typography>
                           </TableCell>
                           <TableCell

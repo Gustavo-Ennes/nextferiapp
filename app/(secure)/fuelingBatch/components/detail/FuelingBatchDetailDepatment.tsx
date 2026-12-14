@@ -18,15 +18,21 @@ import {
   Typography,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import type { DepartmentDTO, FuelingBatchDTODepartment } from "@/dto";
+import type {
+  DepartmentDTO,
+  FuelingBatchDTODepartment,
+  PurchaseOrderDTO,
+} from "@/dto";
 import type { DepartmentAccordionProps } from "../../types";
-import { toMonetary } from "../../utils";
+import { resolvePurchaseOrderReference, toMonetary } from "../../utils";
 import { capitalizeFirstLetter } from "@/app/utils";
 
 export function FuelingBatchDetailDepartments({
   departments,
+  allPurchaseOrders,
 }: {
   departments: FuelingBatchDTODepartment[];
+  allPurchaseOrders: PurchaseOrderDTO[];
 }) {
   const [expandedName, setExpandedName] = useState<string | null>(null);
 
@@ -53,6 +59,7 @@ export function FuelingBatchDetailDepartments({
                   key={dept.name}
                   department={dept}
                   expanded={expandedName === dept.name}
+                  allPurchaseOrders={allPurchaseOrders}
                   onToggle={() =>
                     setExpandedName((current) =>
                       current === dept.name ? null : dept.name,
@@ -83,6 +90,7 @@ function DepartmentAccordion({
   },
   expanded,
   onToggle,
+  allPurchaseOrders,
 }: DepartmentAccordionProps) {
   return (
     <Accordion
@@ -224,7 +232,12 @@ function DepartmentAccordion({
               variant="body2"
               sx={{ overflowWrap: "anywhere" }}
             >
-              — {invoice.number}
+              — {invoice.number} (
+              {resolvePurchaseOrderReference(
+                invoice.purchaseOrder as string,
+                allPurchaseOrders,
+              )}
+              ) — {toMonetary(invoice.total)}
             </Typography>
           ))}
         </Stack>

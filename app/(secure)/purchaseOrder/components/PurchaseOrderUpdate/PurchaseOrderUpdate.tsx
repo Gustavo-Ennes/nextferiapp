@@ -4,7 +4,6 @@ import { Grid, Typography } from "@mui/material";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLoading } from "@/context/LoadingContext";
 import { useSnackbar } from "@/context/SnackbarContext";
-import { sortByReference } from "../../utils";
 import { PurchaseOrderUpdateProgressHeader } from "./PurchaseOrderUpdateHeader";
 import { PurchaseOrderUpdateOrderCard } from "./PurchaseOrderUpdateOrderCard";
 import { PurchaseOrderUpdateBatchAction } from "./PurchaseOrderUpdateBatchAction";

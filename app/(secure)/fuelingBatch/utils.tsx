@@ -34,6 +34,7 @@ import type {
 } from "@/dto/FuelingBatchDTO";
 import type { ListPageRowFlags, RowFlag } from "../components/types";
 import { ChatBubbleOutline } from "@mui/icons-material";
+import { capitalizeFirstLetter } from "@/app/utils";
 
 export const getFuelMix = ({
   fuelingBatches,
@@ -951,4 +952,24 @@ export const sortPurchaseOrderByReference = (
   // 1º: ano
   // 2º: número antes da barra
   return yearB - yearA || numB - numA;
+};
+
+export const resolveDepartmentName = (
+  entityId: string,
+  allDepartments: DepartmentDTO[],
+) => {
+  const dept = allDepartments.find((d) => d._id === entityId);
+  return dept ? capitalizeFirstLetter(dept.name) : "desconhecido";
+};
+
+export const resolvePurchaseOrderReference = (
+  entityId: string,
+  allPurchaseOrders: PurchaseOrderDTO[],
+) => {
+  const po = allPurchaseOrders.find((po) => po._id === entityId);
+  return po ? po.reference : "desconhecido";
+};
+export const resolveFuelName = (entityId: string, allFuels: FuelDTO[]) => {
+  const fuel = allFuels.find((f) => f._id === entityId);
+  return fuel ? capitalizeFirstLetter(fuel.name) : "desconhecido";
 };
