@@ -5,6 +5,7 @@ import type {
   FuelingBatchDTODepartment,
   FuelingBatchDTOVehicle,
   FuelPriceVersionDTO,
+  PurchaseOrderDTO,
 } from "@/dto";
 import type {
   AnalyticsPayload,
@@ -938,4 +939,16 @@ export const buildDepartmentFuelAnalyticsPayload = (
       months: totalMonths,
     },
   };
+};
+
+export const sortPurchaseOrderByReference = (
+  a: PurchaseOrderDTO,
+  b: PurchaseOrderDTO,
+) => {
+  const [numA, yearA] = a.reference.split("/").map(Number);
+  const [numB, yearB] = b.reference.split("/").map(Number);
+
+  // 1º: ano
+  // 2º: número antes da barra
+  return yearB - yearA || numB - numA;
 };

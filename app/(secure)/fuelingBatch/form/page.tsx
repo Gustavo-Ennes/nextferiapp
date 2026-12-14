@@ -31,9 +31,11 @@ export default async function FuelingBatchFormServerPage({
 
   const fuels = await FuelRepository.findWithoutPagination!({});
 
-  const purchaseOrders = await PurchaseOrderRepository.findWithoutPagination!({
-    isActive: true,
-  });
+  const purchaseOrders = (
+    await PurchaseOrderRepository.findWithoutPagination!({
+      isActive: true,
+    })
+  )?.filter((po) => po.outdated !== "all");
 
   return (
     <FuelingBatchForm

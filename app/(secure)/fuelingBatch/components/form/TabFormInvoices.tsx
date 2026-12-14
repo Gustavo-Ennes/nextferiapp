@@ -32,11 +32,13 @@ import {
   getInvoicesTotalFuels,
   invoiceExists,
   resolveName,
+  sortPurchaseOrderByReference,
   toMonetary,
 } from "../../utils";
 import { useEffect } from "react";
 import { flatten, pluck, prop, uniqBy } from "ramda";
 import { useDialog } from "@/context/DialogContext";
+import { capitalizeFirstLetter } from "@/app/utils";
 
 export const FuelingBatchFormInvoices = ({
   fuelingBatchDepartment,
@@ -76,7 +78,9 @@ export const FuelingBatchFormInvoices = ({
   );
 
   const filteredPurchaseOrders = useMemo(() => {
-    return draftItems.length > 0 ? [purchaseOrder] : purchaseOrders;
+    return draftItems.length > 0
+      ? [purchaseOrder]
+      : purchaseOrders.sort(sortPurchaseOrderByReference); /// testar essa função de sort
   }, [draftItems]) as PurchaseOrderDTO[];
 
   const selectedPurchaseOrder = useMemo(() => {
@@ -201,8 +205,8 @@ export const FuelingBatchFormInvoices = ({
   }, [itemFuel]);
 
   useEffect(() => {
-  invoiceNumberInputRef?.current?.focus();
-  }, [])
+    invoiceNumberInputRef?.current?.focus();
+  }, []);
 
   const shouldDisableAddInvoiceItem =
     !number ||
@@ -264,7 +268,8 @@ export const FuelingBatchFormInvoices = ({
             {filteredPurchaseOrders.map((po) => {
               return (
                 <MenuItem key={po._id} value={po._id}>
-                  {po.reference}
+                  {po.reference} -{" "}
+                  {capitalizeFirstLetter((po.department as DepartmentDTO).name)}
                 </MenuItem>
               );
             })}
